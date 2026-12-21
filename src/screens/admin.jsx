@@ -37,9 +37,14 @@ export function Admin({ go, tab }) {
         onLang={() => actions.setLang(lang === 'ar' ? 'en' : 'ar')}
         title={T(lang, 'لوحة التحكم', 'Admin')}
         subtitle={T(lang, 'إدارة الطلبات والمنيو', 'Orders, menu and settings')}
-        right={<span className="demo-chip">{T(lang, 'مدير', 'Manager')}</span>}
+        right={<span className="demo-chip">{config.brand.demo ? T(lang, 'عرض تجريبي', 'Demo') : T(lang, 'مدير', 'Manager')}</span>}
       />
       <div className="screen">
+        {config.brand.demo && (
+          <div className="tiny" style={{ marginBottom: 10, lineHeight: 1.8 }}>
+            {T(lang, 'نسخة تجريبية — الأوردرات والأسعار وهمية وبتتحفظ على جهازك بس', 'Demo — orders and prices are sample data, saved on this device only')}
+          </div>
+        )}
         <div className="tabs">
           {TABS.map(({ id, ar, en, Icon }) => (
             <button key={id} className={'chip' + (active === id ? ' active' : '')} onClick={() => go('/admin/' + id)}>

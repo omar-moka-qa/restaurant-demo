@@ -5,7 +5,11 @@ import { AppCtx, BottomNav, CartBar } from './ui'
 import { Splash, Login, Method, Setup, Menu, Cart, Confirm, Orders, OrderDetail, Account, ItemSheet } from './screens/customer'
 import { Admin } from './screens/admin'
 
-const getPath = () => location.hash.replace(/^#/, '') || '/splash'
+const getPath = (demo) => {
+  const h = location.hash.replace(/^#/, '')
+  if (h) return h
+  return demo ? '/admin' : '/splash'
+}
 export const go = (p) => { location.hash = p }
 
 const shade = (hex, f) => {
@@ -19,15 +23,16 @@ const shade = (hex, f) => {
 export default function App() {
   const s = useApp()
   const { config, lang, session } = s
-  const [path, setPath] = useState(getPath())
+  const demo = !!config.brand.demo
+  const [path, setPath] = useState(() => getPath(demo))
   const [sheet, setSheet] = useState(null)
   const [toastMsg, setToastMsg] = useState('')
   const totals = cartTotals(s)
 
   useEffect(() => {
-    const on = () => { setPath(getPath()); window.scrollTo(0, 0) }
+    const on = () => { setPath(getPath(demo)); window.scrollTo(0, 0) }
     window.addEventListener('hashchange', on)
-    if (!location.hash) location.hash = '/splash'
+    if (!location.hash) location.hash = demo ? '/admin' : '/splash'
     return () => window.removeEventListener('hashchange', on)
   }, [])
 
@@ -54,16 +59,22 @@ export default function App() {
   const needAuth = !['splash', 'login'].includes(root)
 
   useEffect(() => {
-    if (needAuth && !session) go('/login')
-  }, [needAuth, session])
+    if (!demo) {
+      if (needAuth && !session) go('/login')
+      return
+    }
+    // وضع العرض: مفيش لوجن ولا سبلاش — الزائر داخل على طول كمدير تجريبي
+    if (!session) actions.login('admin', 'عرض تجريبي')
+    else if (root === 'splash' || root === 'login') go('/admin')
+  }, [demo, needAuth, session, root])
 
   const toast = (m) => { setToastMsg(m); setTimeout(() => setToastMsg(''), 1700) }
   const openItem = (id) => setSheet(id)
 
   let screen = null
   switch (root) {
-    case 'splash': screen = <Splash go={go} />; break
-    case 'login': screen = <Login go={go} />; break
+    case 'splash': screen = demo ? null : <Splash go={go} />; break
+    case 'login': screen = demo ? null : <Login go={go} />; break
     case 'method': screen = <Method go={go} />; break
     case 'setup': screen = <Setup go={go} />; break
     case 'menu': screen = <Menu go={go} />; break

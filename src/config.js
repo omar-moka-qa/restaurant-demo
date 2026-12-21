@@ -17,7 +17,7 @@ export const defaultConfig = {
     primaryDark: '#4a0a06',
     gold: '#f6bd4b',
     accent: '#f6bd4b',
-    phone: '0100 000 0000',
+    phone: '0100 123 4567',
     currencyAr: 'ج.م',
     currencyEn: 'EGP',
     demo: true
@@ -32,13 +32,13 @@ export const defaultConfig = {
   branches: [
     {
       id: 'br-main',
-      nameAr: 'الفرع الرئيسي (عينة)',
-      nameEn: 'Main branch (sample)',
+      nameAr: 'فرع المعادي',
+      nameEn: 'Maadi branch',
       areaAr: 'المعادي',
       areaEn: 'Maadi',
       addressAr: 'شارع 9، المعادي، القاهرة',
       addressEn: 'Street 9, Maadi, Cairo',
-      phone: '0100 000 0001',
+      phone: '0100 000 1001',
       eta: 30,
       open: true,
       lat: 29.9602,
@@ -47,13 +47,13 @@ export const defaultConfig = {
     },
     {
       id: 'br-second',
-      nameAr: 'فرع تاني (عينة)',
-      nameEn: 'Second branch (sample)',
+      nameAr: 'فرع مدينة نصر',
+      nameEn: 'Nasr City branch',
       areaAr: 'مدينة نصر',
       areaEn: 'Nasr City',
       addressAr: 'عباس العقاد، مدينة نصر، القاهرة',
       addressEn: 'Abbas El Akkad, Nasr City, Cairo',
-      phone: '0100 000 0002',
+      phone: '0100 000 1002',
       eta: 40,
       open: true,
       lat: 30.0561,
@@ -68,14 +68,21 @@ export const defaultConfig = {
     { id: 'drinks', nameAr: 'مشروبات', nameEn: 'Drinks', icon: 'cup' }
   ],
   items: [
-    { id: 'it1', cat: 'mezze', ar: 'طبق مقبلات (عينة)', en: 'Sample starter', dar: 'صنف عينة — عدّله أو امسحه من لوحة التحكم', den: 'Sample item — edit or delete it from the admin', price: 45, weight: '250 جم', tag: 'popular', sample: true, hidden: false },
-    { id: 'it2', cat: 'mezze', ar: 'سلطة البيت (عينة)', en: 'House salad (sample)', dar: 'صنف عينة — بدّل الاسم والوصف والسعر', den: 'Sample item — replace name, description and price', price: 35, weight: '300 جم', tag: 'light', sample: true, hidden: false },
-    { id: 'it3', cat: 'mains', ar: 'طبق رئيسي (عينة)', en: 'Sample main', dar: 'صنف عينة — حط أصنافك الحقيقية هنا', den: 'Sample item — put your real dishes here', price: 90, weight: '450 جم', tag: 'popular', sample: true, hidden: false },
-    { id: 'it4', cat: 'mains', ar: 'طبق دجاج (عينة)', en: 'Chicken plate (sample)', dar: 'صنف عينة — السعر والوصف بيتغيّروا من لوحة التحكم', den: 'Sample item — price and description are editable', price: 110, weight: '500 جم', sample: true, hidden: false },
-    { id: 'it5', cat: 'mains', ar: 'طبق لحمة (عينة)', en: 'Beef plate (sample)', dar: 'صنف عينة — ممكن تخفيه بدل ما تمسحه', den: 'Sample item — hide it instead of deleting', price: 140, weight: '400 جم', tag: 'new', sample: true, hidden: false },
-    { id: 'it6', cat: 'desserts', ar: 'حلوى (عينة)', en: 'Dessert (sample)', dar: 'صنف عينة', den: 'Sample item', price: 40, weight: '180 جم', sample: true, hidden: false },
-    { id: 'it7', cat: 'drinks', ar: 'مشروب ساخن (عينة)', en: 'Hot drink (sample)', dar: 'صنف عينة', den: 'Sample item', price: 25, weight: '200 مل', sample: true, hidden: false },
-    { id: 'it8', cat: 'drinks', ar: 'مشروب بارد (عينة)', en: 'Cold drink (sample)', dar: 'صنف عينة', den: 'Sample item', price: 30, weight: '400 مل', sample: true, hidden: false }
+    { id: 'it1', cat: 'mezze', ar: 'طحينة وسلطة بلدي', en: 'Tahini & baladi salad', dar: 'طحينة بالليمون مع سلطة بلدي طازة', den: 'Lemon tahini with a fresh baladi salad', price: 30, weight: '250 جم', tag: 'light', hidden: false },
+    { id: 'it2', cat: 'mezze', ar: 'بابا غنوج', en: 'Baba ghanoush', dar: 'باذنجان مشوي على الفحم مع طحينة', den: 'Charcoal-grilled aubergine with tahini', price: 35, weight: '250 جم', hidden: false },
+    { id: 'it3', cat: 'mezze', ar: 'كبة مقلية (4 قطع)', en: 'Fried kibbeh (4 pcs)', dar: 'كبة برغل محشية لحمة مفرومة وصنوبر', den: 'Bulgur kibbeh stuffed with minced beef and pine nuts', price: 55, weight: '4 قطع', tag: 'popular', hidden: false },
+    { id: 'it4', cat: 'mezze', ar: 'ورق عنب', en: 'Stuffed vine leaves', dar: 'ورق عنب محشي رز وخضار بزيت الزيتون', den: 'Vine leaves stuffed with rice and vegetables in olive oil', price: 60, weight: '6 قطع', hidden: false },
+    { id: 'it5', cat: 'mains', ar: 'وجبة شاورما لحم', en: 'Beef shawarma meal', dar: 'شاورما لحم مع عيش بلدي، بطاطس، وطحينة', den: 'Beef shawarma with baladi bread, fries and tahini', price: 120, weight: '450 جم', tag: 'popular', hidden: false },
+    { id: 'it6', cat: 'mains', ar: 'وجبة شيش طاووق', en: 'Shish tawook meal', dar: 'أسياخ دجاج متبلة على الفحم مع رز وأرز بالشعرية', den: 'Charcoal-grilled marinated chicken skewers with rice', price: 110, weight: '500 جم', hidden: false },
+    { id: 'it7', cat: 'mains', ar: 'وجبة كفتة مشوية', en: 'Grilled kofta meal', dar: 'كفتة لحمة على الفحم مع سلطة وطحينة', den: 'Charcoal-grilled beef kofta with salad and tahini', price: 115, weight: '480 جم', tag: 'spicy', hidden: false },
+    { id: 'it8', cat: 'mains', ar: 'ربع فرخة مشوية', en: 'Quarter grilled chicken', dar: 'فرخة مشوية على الفحم مع رز أو بطاطس', den: 'Charcoal-grilled chicken with rice or fries', price: 95, weight: '400 جم', hidden: false },
+    { id: 'it9', cat: 'mains', ar: 'مكرونة بشاميل', en: 'Bechamel pasta', dar: 'مكرونة بالبشاميل واللحمة المفرومة في طاجن', den: 'Baked pasta with bechamel and minced beef', price: 85, weight: '450 جم', tag: 'popular', hidden: false },
+    { id: 'it10', cat: 'mains', ar: 'برجر لحمة دوبل', en: 'Double beef burger', dar: 'قطعتين لحمة مع جبنة شيدر وصوص خاص', den: 'Two beef patties with cheddar and house sauce', price: 130, weight: '380 جم', tag: 'new', hidden: false },
+    { id: 'it11', cat: 'desserts', ar: 'أم علي', en: 'Om Ali', dar: 'أم علي باللبن والمكسرات', den: 'Om Ali with milk and nuts', price: 45, weight: '300 جم', hidden: false },
+    { id: 'it12', cat: 'desserts', ar: 'رز بلبن', en: 'Rice pudding', dar: 'رز بلبن بالقشطة', den: 'Rice pudding with cream', price: 30, weight: '220 جم', hidden: false },
+    { id: 'it13', cat: 'drinks', ar: 'مشروب غازي', en: 'Soft drink', dar: 'كولا أو سفن أو سبرايت', den: 'Cola, 7Up or Sprite', price: 20, weight: '330 مل', hidden: false },
+    { id: 'it14', cat: 'drinks', ar: 'عصير برتقال فريش', en: 'Fresh orange juice', dar: 'برتقال معصور طازة', den: 'Freshly squeezed orange', price: 35, weight: '400 مل', hidden: false },
+    { id: 'it15', cat: 'drinks', ar: 'شاي', en: 'Tea', dar: 'شاي مصري', den: 'Egyptian tea', price: 12, weight: '200 مل', hidden: false }
   ]
 }
 
