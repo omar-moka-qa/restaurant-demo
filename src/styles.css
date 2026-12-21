@@ -159,6 +159,7 @@ textarea.input { height: auto; min-height: 78px; padding: 12px 14px; line-height
 .input:focus { border-color: var(--gold); background: rgba(40, 6, 3, 0.55); }
 .input::placeholder { color: rgba(255, 246, 235, 0.42); }
 .input.ltr { direction: ltr; text-align: left; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 .stepper { display: inline-flex; align-items: center; gap: 4px; background: rgba(40, 6, 3, 0.4); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }

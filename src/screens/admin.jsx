@@ -137,7 +137,7 @@ function AdminOrders({ lang, s, go }) {
                 <span className="tiny">{fmtTime(o.createdAt, lang)}</span>
               </div>
               <div className="tiny" style={{ marginTop: 6 }}>
-                {T(lang, branch?.nameAr, branch?.nameEn)} · {o.customer.name} · {o.customer.phone}
+                {T(lang, branch?.nameAr, branch?.nameEn)} · {o.customer.name} · <span className="ltr">{o.customer.phone}</span>
               </div>
               <div className="tiny" style={{ marginTop: 4 }}>
                 {o.mode === 'delivery' ? T(lang, 'توصيل', 'Delivery') : T(lang, 'استلام', 'Pickup')}
@@ -360,7 +360,7 @@ function AdminBranches({ lang, s }) {
             </div>
             <div className="tiny row" style={{ gap: 10, marginTop: 10 }}>
               <span className="row" style={{ gap: 4 }}><Clock size={12} /> {b.eta} {T(lang, 'دقيقة', 'min')}</span>
-              <span className="row" style={{ gap: 4 }}><Phone size={12} /> {b.phone}</span>
+              <span className="row" style={{ gap: 4 }}><Phone size={12} /> <span className="ltr">{b.phone}</span></span>
             </div>
             <div className="row" style={{ gap: 8, marginTop: 12 }}>
               <button className="btn tiny ghost" onClick={() => actions.toggleBranch(b.id)}>

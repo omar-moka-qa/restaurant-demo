@@ -374,7 +374,7 @@ export function Setup({ go }) {
                   </div>
                   <div className="row" style={{ gap: 12, marginTop: 10 }}>
                     <span className="tiny row" style={{ gap: 5 }}><Clock size={12} /> {b.eta} {T(lang, 'دقيقة', 'min')}</span>
-                    <span className="tiny row" style={{ gap: 5 }}><Phone size={12} /> {b.phone}</span>
+                    <span className="tiny row" style={{ gap: 5 }}><Phone size={12} /> <span className="ltr">{b.phone}</span></span>
                     {!b.open && <span className="badge off">{T(lang, 'مقفول', 'Closed')}</span>}
                   </div>
                 </div>
